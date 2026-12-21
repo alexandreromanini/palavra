@@ -44,6 +44,14 @@ test('phraseAutour isole la phrase qui contient la sélection', () => {
   assert.equal(phraseAutour('', 0), '');
 });
 
+test('phraseAutour garde le mot cherché quand la phrase est très longue', () => {
+  const longue = `${'antes '.repeat(60)}qualidade ${'depois '.repeat(60)}fim.`;
+  const extrait = phraseAutour(longue, longue.indexOf('qualidade'));
+  assert.match(extrait, /^…antes .* qualidade depois .*depois…$/);
+  assert.ok(extrait.length <= 200);
+  assert.match(phraseAutour(longue, longue.indexOf('fim')), /^…depois .* fim\.$/);
+});
+
 test('filtrer ignore les accents, cherche dans les deux langues et trie du plus récent au plus ancien', () => {
   const fiches = [
     { mot: 'coração', traduction: 'cœur', date: 1 },

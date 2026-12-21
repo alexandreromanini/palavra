@@ -12,14 +12,14 @@ const enPopup = location.search === '?popup';
 document.documentElement.classList.toggle('popup', enPopup);
 
 function afficherPhrase(p, { phrase, mot }) {
-  const debut = phrase.toLocaleLowerCase('pt').indexOf(mot.toLocaleLowerCase('pt'));
-  if (debut < 0) {
+  const trouve = new RegExp(`(?<!\\p{L})${RegExp.escape(mot)}(?!\\p{L})`, 'iu').exec(phrase);
+  if (!trouve) {
     p.textContent = phrase;
     return;
   }
   const mark = document.createElement('mark');
-  mark.textContent = phrase.slice(debut, debut + mot.length);
-  p.replaceChildren(phrase.slice(0, debut), mark, phrase.slice(debut + mot.length));
+  mark.textContent = trouve[0];
+  p.replaceChildren(phrase.slice(0, trouve.index), mark, phrase.slice(trouve.index + trouve[0].length));
 }
 
 function ligne(fiche) {
