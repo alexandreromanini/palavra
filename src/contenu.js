@@ -83,9 +83,11 @@ async function surSelection(auClavier) {
   if (await estEnPortugais(bloc)) await chercher(mot, plage, phrase, auClavier);
 }
 
+// Sans isTrusted, une page pourrait simuler des sélections et remplir la liste.
 let attente;
 
 addEventListener('mouseup', (e) => {
+  if (!e.isTrusted) return;
   // Au moment du mouseup, un clic sur une sélection ne l'a pas encore effacée.
   if (e.button === 0 && !bulle.contient(e)) attente = setTimeout(surSelection, 0, false);
 }, true);
@@ -93,7 +95,7 @@ addEventListener('mouseup', (e) => {
 let selectionAuClavier = false;
 
 addEventListener('keyup', (e) => {
-  if (e.key !== 'Shift' || !selectionAuClavier) return;
+  if (!e.isTrusted || e.key !== 'Shift' || !selectionAuClavier) return;
   selectionAuClavier = false;
   surSelection(true);
 }, true);
