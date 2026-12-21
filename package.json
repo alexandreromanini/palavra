@@ -1,0 +1,16 @@
+{
+  "name": "palavra",
+  "version": "1.0.0",
+  "description": "Extension Chrome qui traduit et fait réviser les mots portugais lus sur le web",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "rm -rf dist && esbuild src/contenu.js src/app.js --bundle --format=esm --loader:.css=text --target=chrome138 --outdir=dist && mkdir dist/icons && cp icons/*.png dist/icons && cp manifest.json src/app.html src/app.css dist",
+    "test": "node --test",
+    "zip": "npm run build && rm -f palavra.zip && cd dist && zip -qr ../palavra.zip ."
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
