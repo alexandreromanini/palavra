@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>palavra, mes mots portugais</title>
+<link rel="icon" href="icons/32.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header>
+  <h1><img src="icons/48.png" alt="" width="28" height="28">palavra</h1>
+  <nav aria-label="Vues">
+    <a href="#mots">Mots <span class="nombre" id="nb-mots"></span></a>
+    <a href="#reviser">Réviser <span class="nombre" id="nb-reviser"></span></a>
+  </nav>
+  <a class="agrandir" href="app.html" target="_blank">En grand</a>
+</header>
+
+<main>
+  <section id="vue-mots" aria-label="Mots">
+    <div class="outils" id="outils">
+      <div class="champ">
+        <label for="recherche">Chercher un mot</label>
+        <input id="recherche" type="search" autocomplete="off" spellcheck="false">
+      </div>
+      <button class="secondaire" id="exporter" type="button">Exporter pour Anki</button>
+    </div>
+
+    <p class="annulation" id="annulation" role="status"></p>
+
+    <ul id="liste"></ul>
+
+    <p class="vide" id="aucun-resultat" hidden>Aucun mot ne correspond à cette recherche.</p>
+    <div class="vide" id="aucun-mot" hidden>
+      <h2>Aucun mot pour l’instant</h2>
+      <p>Ouvrez une page en portugais et sélectionnez un mot, par exemple d’un double-clic. Sa traduction s’affiche à côté et le mot arrive ici.</p>
+      <p><a href="https://pt.wikipedia.org/wiki/Especial:Aleat%C3%B3ria" target="_blank" rel="noreferrer">Lire un article de Wikipédia au hasard</a></p>
+    </div>
+  </section>
+
+  <section id="vue-reviser" aria-label="Révision" hidden>
+    <article class="carte" id="carte">
+      <p class="recto" id="recto" lang="pt" tabindex="-1"></p>
+      <p class="phrase" id="recto-phrase" lang="pt"></p>
+      <p class="verso" id="verso" lang="fr" tabindex="-1"></p>
+    </article>
+    <div class="reponses">
+      <button class="principal" id="retourner" type="button">Voir la traduction</button>
+      <button class="secondaire" id="a-revoir" type="button">À revoir</button>
+      <button class="principal" id="su" type="button">Su</button>
+    </div>
+    <p class="vide" id="fini" role="status" tabindex="-1" hidden></p>
+  </section>
+</main>
+
+<template id="modele-mot">
+  <li>
+    <div class="paire">
+      <span class="pt" lang="pt"></span>
+      <span class="fr"></span>
+    </div>
+    <p class="phrase" lang="pt"></p>
+    <p class="infos"></p>
+    <button class="supprimer" type="button">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4h11M6 4V2.5h4V4M4 4l.6 9.5h6.8L12 4M6.8 6.5v4.5M9.2 6.5v4.5"/></svg>
+    </button>
+  </li>
+</template>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
