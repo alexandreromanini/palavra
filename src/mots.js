@@ -72,11 +72,12 @@ export function filtrer(fiches, recherche) {
 
 const champCsv = (valeur) => (/[",\r\n]/.test(valeur) ? `"${valeur.replaceAll('"', '""')}"` : valeur);
 
-// Les lignes en # sont les en-têtes de fichier reconnus par Anki.
+// Colonnes dans l'ordre mot, traduction, phrase, date, recherches. Pas de ligne #columns,
+// Anki laisserait le verso vide si les noms diffèrent de ceux de son type de note.
 export function versCsv(fiches) {
   const lignes = fiches.map((f) =>
     [f.mot, f.traduction, f.phrase, new Date(f.date).toISOString().slice(0, 10), String(f.recherches)]
       .map(champCsv)
       .join(','));
-  return ['#separator:Comma', '#html:false', '#columns:Portugais,Français,Phrase,Date,Recherches', ...lignes, ''].join('\n');
+  return ['#separator:Comma', '#html:false', ...lignes, ''].join('\n');
 }

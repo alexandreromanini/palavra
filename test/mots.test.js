@@ -9,6 +9,8 @@ test('nettoyer retire la ponctuation, les notes et les espaces en trop', () => {
   assert.equal(nettoyer('desen\u00ADvolvimento'), 'desenvolvimento');
   assert.equal(nettoyer('guarda-chuva'), 'guarda-chuva');
   assert.equal(nettoyer("copo d'água!"), "copo d'água");
+  assert.equal(nettoyer('um dois três quatro cinco seis'), 'um dois três quatro cinco seis');
+  assert.equal(nettoyer('a'.repeat(60)).length, 60);
 });
 
 test('nettoyer refuse ce qui n’est pas un mot ou une courte expression', () => {
@@ -69,7 +71,6 @@ test('versCsv échappe les virgules, les guillemets et les retours à la ligne',
   assert.equal(csv, [
     '#separator:Comma',
     '#html:false',
-    '#columns:Portugais,Français,Phrase,Date,Recherches',
     'mata,"forêt, bois","A ""mata""\natlântica",2026-12-21,2',
     '',
   ].join('\n'));
