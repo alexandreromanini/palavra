@@ -2,6 +2,8 @@
 
 Une extension Chrome pour lire en portugais sur le web. On sélectionne un mot ou une courte expression, la traduction en français s'affiche à côté, et le mot rejoint une liste qu'on révise ensuite avec des flashcards.
 
+De février à juillet 2027, je pars en mobilité au Brésil, à l'UFSC. J'apprends le portugais avant le départ, et palavra doit m'aider à le lire.
+
 <p align="center"><img src="docs/demo.gif" alt="Sélection de deux passages dans un article de Wikipédia en portugais, puis liste des mots et révision d'une carte" width="800"></p>
 
 L'article de la démo est [Floresta](https://pt.wikipedia.org/wiki/Floresta), sur Wikipédia en portugais (CC BY-SA 4.0).
